@@ -1,4 +1,5 @@
 using PlayerRoles;
+using System.Diagnostics.CodeAnalysis;
 
 namespace CustomItemsAPI.Items;
 
@@ -68,7 +69,7 @@ public abstract class CustomScp1509Base : CustomItemBase
 	public virtual MathValueFloat MeleeCooldown { get; } = new();
 
 	/// <inheritdoc/>
-	public override void Parse(Item item)
+	public override void Parse([NotNull] Item item)
 	{
 		base.Parse(item);
 		if (item is not Scp1509Item scp1509)

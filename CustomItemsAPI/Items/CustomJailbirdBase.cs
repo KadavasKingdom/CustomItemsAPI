@@ -13,7 +13,7 @@ public abstract class CustomJailbirdBase : CustomItemBase
 	public JailbirdItemOverride JailbirdItemOverride { get; set; } = new();
 
 	/// <inheritdoc/>
-	public override void Parse(Item item)
+	public override void Parse([NotNull] Item item)
 	{
 		base.Parse(item);
 		if (item is not JailbirdItem jailbird)

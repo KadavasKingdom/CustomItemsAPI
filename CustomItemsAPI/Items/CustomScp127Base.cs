@@ -1,4 +1,5 @@
 using InventorySystem.Items.Firearms.Modules.Scp127;
+using System.Diagnostics.CodeAnalysis;
 
 namespace CustomItemsAPI.Items;
 
@@ -8,7 +9,7 @@ namespace CustomItemsAPI.Items;
 public abstract class CustomScp127Base : CustomFirearmBase
 {
 	/// <inheritdoc/>
-	public override void Parse(Item item)
+	public override void Parse([NotNull] Item item)
 	{
 		base.Parse(item);
 		if (item is not Scp127Firearm)

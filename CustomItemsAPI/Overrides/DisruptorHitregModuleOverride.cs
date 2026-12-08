@@ -44,14 +44,14 @@ public class DisruptorHitregModuleOverride : BaseOverride<DisruptorHitregModule>
 	public MathValueFloat RapidFireFalloffDistance { get; set; } = new();
 
 	/// <inheritdoc/>
-	public override void Apply([NotNull] ref DisruptorHitregModule disruptorHitregModule)
+	public override void Apply([NotNull] ref DisruptorHitregModule classToOverride)
 	{
-		SingleShotBaseDamage.MathCalculation(ref disruptorHitregModule._singleShotBaseDamage);
-		SingleShotFalloffDistance.MathCalculation(ref disruptorHitregModule._singleShotFalloffDistance);
-		SingleShotDivisionPerTarget.MathCalculation(ref disruptorHitregModule._singleShotDivisionPerTarget);
-		SingleShotThickness.MathCalculation(ref disruptorHitregModule._singleShotThickness);
-		SingleShotExplosionSettings.Apply(ref disruptorHitregModule._singleShotExplosionSettings);
-		RapidFireBaseDamage.MathCalculation(ref disruptorHitregModule._rapidFireBaseDamage);
-		RapidFireFalloffDistance.MathCalculation(ref disruptorHitregModule._rapidFireFalloffDistance);
+		SingleShotBaseDamage.MathCalculation(ref classToOverride._singleShotBaseDamage);
+		SingleShotFalloffDistance.MathCalculation(ref classToOverride._singleShotFalloffDistance);
+		SingleShotDivisionPerTarget.MathCalculation(ref classToOverride._singleShotDivisionPerTarget);
+		SingleShotThickness.MathCalculation(ref classToOverride._singleShotThickness);
+		SingleShotExplosionSettings.Apply(ref classToOverride._singleShotExplosionSettings);
+		RapidFireBaseDamage.MathCalculation(ref classToOverride._rapidFireBaseDamage);
+		RapidFireFalloffDistance.MathCalculation(ref classToOverride._rapidFireFalloffDistance);
 	}
 }

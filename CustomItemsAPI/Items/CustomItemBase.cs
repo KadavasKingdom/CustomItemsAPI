@@ -96,7 +96,7 @@ public abstract class CustomItemBase
 	/// Parsing <paramref name="item"/> to this Custom Item.
 	/// </summary>
 	/// <param name="item">A custom item.</param>
-	public virtual void Parse(Item item)
+	public virtual void Parse([NotNull] Item item)
 	{
 	}
 
@@ -104,13 +104,8 @@ public abstract class CustomItemBase
 	/// Parsing <paramref name="pickup"/> to this custom item.
 	/// </summary>
 	/// <param name="pickup">A Custom Pickup.</param>
-	public virtual void Parse(Pickup pickup)
+	public virtual void Parse([NotNull] Pickup pickup)
 	{
-		if (pickup is null)
-		{
-			return;
-		}
-
 		if (!float.IsNaN(Weight))
 		{
 			pickup.Weight = Weight;

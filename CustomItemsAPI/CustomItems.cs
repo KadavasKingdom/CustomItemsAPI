@@ -597,10 +597,7 @@ public static class CustomItems
 			return;
 		}
 
-		List<Type> types = [.. assembly.GetTypes().
-			Where(item =>
-				!item.IsAbstract &&
-				typeof(CustomItemBase).IsAssignableFrom(item))];
+		List<Type> types = [.. assembly.GetTypes().Where(item => !item.IsAbstract && typeof(CustomItemBase).IsAssignableFrom(item))];
 		foreach (Type type in types)
 		{
 			RegisterCustomItem(type);
@@ -619,10 +616,7 @@ public static class CustomItems
 			return;
 		}
 
-		List<Type> types = [.. assembly.GetTypes().
-			Where(item =>
-				!item.IsAbstract &&
-				typeof(CustomItemBase).IsAssignableFrom(item))];
+		List<Type> types = [.. assembly.GetTypes().Where(item => !item.IsAbstract && typeof(CustomItemBase).IsAssignableFrom(item))];
 		foreach (Type type in types)
 		{
 			if (exceptType.Contains(type))

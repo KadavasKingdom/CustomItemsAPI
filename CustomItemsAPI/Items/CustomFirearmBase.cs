@@ -26,7 +26,7 @@ public abstract class CustomFirearmBase : CustomItemBase
 	public virtual List<AttachmentName> AttachmentNames { get; } = [];
 
 	/// <inheritdoc/>
-	public override void Parse(Item item)
+	public override void Parse([NotNull] Item item)
 	{
 		base.Parse(item);
 		if (item is not FirearmItem firearmItem)
@@ -45,7 +45,7 @@ public abstract class CustomFirearmBase : CustomItemBase
 	}
 
 	/// <inheritdoc/>
-	public override void Parse(Pickup pickup)
+	public override void Parse([NotNull] Pickup pickup)
 	{
 		base.Parse(pickup);
 		if (pickup is not FirearmPickup firearmPickup)

@@ -8,7 +8,7 @@ namespace CustomItemsAPI.Items;
 public abstract class CustomCoinBase : CustomItemBase
 {
 	/// <inheritdoc/>
-	public override void Parse(Item item)
+	public override void Parse([NotNull] Item item)
 	{
 		base.Parse(item);
 		if (item is not CoinItem)

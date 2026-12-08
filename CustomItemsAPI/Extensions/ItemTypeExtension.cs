@@ -1,3 +1,5 @@
+using InventorySystem.Items;
+
 namespace CustomItemsAPI.Extensions;
 
 /// <summary>
