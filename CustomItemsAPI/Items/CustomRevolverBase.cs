@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace CustomItemsAPI.Items;
 
 /// <summary>
@@ -6,7 +8,7 @@ namespace CustomItemsAPI.Items;
 public abstract class CustomRevolverBase : CustomFirearmBase
 {
 	/// <inheritdoc/>
-	public override void Parse(Item item)
+	public override void Parse([NotNull] Item item)
 	{
 		base.Parse(item);
 		if (item is not RevolverFirearm)

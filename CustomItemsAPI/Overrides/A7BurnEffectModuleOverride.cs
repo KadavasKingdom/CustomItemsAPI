@@ -29,11 +29,11 @@ public class A7BurnEffectModuleOverride : BaseOverride<A7BurnEffectModule>
 	public MathValueFloat Radius { get; set; } = new();
 
 	/// <inheritdoc/>
-	public override void Apply([NotNull] ref A7BurnEffectModule burnEffectModule)
+	public override void Apply([NotNull] ref A7BurnEffectModule classToOverride)
 	{
-		MaxDuration.MathCalculation(ref burnEffectModule._maxDuration);
-		PerShotDuration.MathCalculation(ref burnEffectModule._perShotDuration);
-		ForwardOffset.MathCalculation(ref burnEffectModule._forwardOffset);
-		Radius.MathCalculation(ref burnEffectModule._radius);
+		MaxDuration.MathCalculation(ref classToOverride._maxDuration);
+		PerShotDuration.MathCalculation(ref classToOverride._perShotDuration);
+		ForwardOffset.MathCalculation(ref classToOverride._forwardOffset);
+		Radius.MathCalculation(ref classToOverride._radius);
 	}
 }

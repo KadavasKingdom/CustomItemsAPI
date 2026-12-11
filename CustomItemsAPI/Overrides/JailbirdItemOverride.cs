@@ -79,21 +79,21 @@ public class JailbirdItemOverride : BaseOverride<JailbirdItemBase>
 	public MathValueFloat FlashedDuration { get; set; } = new();
 
 	/// <inheritdoc/>
-	public override void Apply([NotNull] ref JailbirdItemBase jailbirdItem)
+	public override void Apply([NotNull] ref JailbirdItemBase classToOverride)
 	{
-		DamageMelee.MathCalculation(ref jailbirdItem.MeleeDamage);
-		DamageCharge.MathCalculation(ref jailbirdItem._chargeDamage);
-		ConcussionDuration.MathCalculation(ref jailbirdItem._concussionDuration);
-		FlashedDuration.MathCalculation(ref jailbirdItem._flashedDuration);
-		MeleeDelay.MathCalculation(ref jailbirdItem._meleeDelay);
-		MeleeCooldown.MathCalculation(ref jailbirdItem._meleeCooldown);
-		ChargeDuration.MathCalculation(ref jailbirdItem._chargeDuration);
-		ChargeReadyTime.MathCalculation(ref jailbirdItem._chargeReadyTime);
-		ChargeMovementSpeedMultiplier.MathCalculation(ref jailbirdItem._chargeMovementSpeedMultiplier);
-		ChargeMovementSpeedLimiter.MathCalculation(ref jailbirdItem._chargeMovementSpeedLimiter);
-		ChargeCancelVelocitySqr.MathCalculation(ref jailbirdItem._chargeCancelVelocitySqr);
-		ChargeAutoengageTime.MathCalculation(ref jailbirdItem._chargeAutoengageTime);
-		ChargeDetectionDelay.MathCalculation(ref jailbirdItem._chargeDetectionDelay);
-		BrokenRemoveTime.MathCalculation(ref jailbirdItem._brokenRemoveTime);
+		DamageMelee.MathCalculation(ref classToOverride.MeleeDamage);
+		DamageCharge.MathCalculation(ref classToOverride._chargeDamage);
+		ConcussionDuration.MathCalculation(ref classToOverride._concussionDuration);
+		FlashedDuration.MathCalculation(ref classToOverride._flashedDuration);
+		MeleeDelay.MathCalculation(ref classToOverride._meleeDelay);
+		MeleeCooldown.MathCalculation(ref classToOverride._meleeCooldown);
+		ChargeDuration.MathCalculation(ref classToOverride._chargeDuration);
+		ChargeReadyTime.MathCalculation(ref classToOverride._chargeReadyTime);
+		ChargeMovementSpeedMultiplier.MathCalculation(ref classToOverride._chargeMovementSpeedMultiplier);
+		ChargeMovementSpeedLimiter.MathCalculation(ref classToOverride._chargeMovementSpeedLimiter);
+		ChargeCancelVelocitySqr.MathCalculation(ref classToOverride._chargeCancelVelocitySqr);
+		ChargeAutoengageTime.MathCalculation(ref classToOverride._chargeAutoengageTime);
+		ChargeDetectionDelay.MathCalculation(ref classToOverride._chargeDetectionDelay);
+		BrokenRemoveTime.MathCalculation(ref classToOverride._brokenRemoveTime);
 	}
 }

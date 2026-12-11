@@ -1,5 +1,7 @@
 using Interactables.Interobjects.DoorUtils;
+using InventorySystem.Items;
 using InventorySystem.Items.Keycards;
+using System.Diagnostics.CodeAnalysis;
 
 namespace CustomItemsAPI.Items;
 
@@ -24,14 +26,9 @@ public abstract class CustomSingleUseKeyCardBase : CustomKeycardBase
 	public virtual float TimeToDestroy { get; } = float.NaN;
 
 	/// <inheritdoc/>
-	public override void Parse(Item item)
+	public override void Parse([NotNull] Item item)
 	{
 		base.Parse(item);
-		if (item is null)
-		{
-			return;
-		}
-
 		if (item.Base is not SingleUseKeycardItem single)
 		{
 			throw new InvalidOperationException("Item must be SingleUseKeycardItem!");

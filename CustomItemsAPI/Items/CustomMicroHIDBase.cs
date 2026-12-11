@@ -1,4 +1,5 @@
 using InventorySystem.Items.MicroHID.Modules;
+using System.Diagnostics.CodeAnalysis;
 
 namespace CustomItemsAPI.Items;
 
@@ -8,19 +9,9 @@ namespace CustomItemsAPI.Items;
 public abstract class CustomMicroHIDBase : CustomItemBase
 {
 	/// <inheritdoc/>
-	public override void Parse(Item item)
+	public override void Parse([NotNull] Item item)
 	{
 		base.Parse(item);
-		if (item is null)
-		{
-			return;
-		}
-
-		if (item.Type != ItemType.MicroHID)
-		{
-			throw new ArgumentOutOfRangeException(nameof(item), item.Type, "Invalid MicroHID type.");
-		}
-
 		if (item is not MicroHIDItem)
 		{
 			throw new ArgumentException("MicroHIDItem must not be null!");

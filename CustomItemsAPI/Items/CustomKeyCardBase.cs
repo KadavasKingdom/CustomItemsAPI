@@ -1,5 +1,6 @@
 using Interactables.Interobjects.DoorUtils;
 using InventorySystem;
+using InventorySystem.Items;
 using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
 using IC = InventorySystem.Items.Keycards;
@@ -67,7 +68,7 @@ public abstract class CustomKeycardBase : CustomItemBase
 	public virtual bool? OpenDoorsOnThrow { get; }
 
 	/// <inheritdoc/>
-	public override void Parse(Pickup pickup)
+	public override void Parse([NotNull] Pickup pickup)
 	{
 		base.Parse(pickup);
 		if (pickup is not KeycardPickup keycardPickup)
@@ -94,19 +95,9 @@ public abstract class CustomKeycardBase : CustomItemBase
 	}
 
 	/// <inheritdoc/>
-	public override void Parse(Item item)
+	public override void Parse([NotNull] Item item)
 	{
 		base.Parse(item);
-		if (item is null)
-		{
-			return;
-		}
-
-		if (item.Category != ItemCategory.Keycard)
-		{
-			throw new ArgumentOutOfRangeException(nameof(item), item.Type, "Invalid Keycard type.");
-		}
-
 		if (item.Base is not IC.KeycardItem keycard)
 		{
 			throw new ArgumentException($"keycard must not be null! {item.GetType()}");

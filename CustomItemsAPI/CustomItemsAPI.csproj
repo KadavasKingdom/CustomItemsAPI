@@ -6,7 +6,7 @@
 		<PackageProjectUrl>https://github.com/KadavasKingdom/CustomItemsAPI</PackageProjectUrl>
 		<Authors>KadavasKingdom</Authors>
 		<Copyright>(c) 2025-2026 KadavasKingdom</Copyright>
-		<Version>0.1.0</Version>
+		<Version>0.2.0</Version>
 		<FileVersion>$(Verion)</FileVersion>
 		<DateAndTime>$([System.DateTime]::UtcNow.ToString('yy'))$([System.DateTime]::UtcNow.DayOfYear.ToString('000'))$([System.DateTime]::UtcNow.ToString('HHmm'))</DateAndTime>
 		<PackageVersion>$(Version).$(DateAndTime)</PackageVersion>
@@ -17,13 +17,15 @@
 	
 	<!-- Nuget References -->
 	<ItemGroup>
-	  <PackageReference Include="KadavasKingdom.LabApiExtensions" Version="0.4.4.263172102" />
+	  <PackageReference Include="KadavasKingdom.LabApiExtensions" Version="0.5.0.263422130" />
 	</ItemGroup>
 
 	<!-- DLL References -->
 	<ItemGroup>
 		<Reference Include="Assembly-CSharp" Publicize="true" Private="false" />
-		<Reference Include="Assembly-CSharp-firstpass" Private="false" />
+		<Reference Include="DigitalDust" Private="false" />
+		<Reference Include="Northwood.SCPSL" Publicize="true" Private="false" />
+		<Reference Include="NorthwoodLib" Publicize="true" Private="false" />
 		<Reference Include="CommandSystem.Core" Private="false" />
 		<Reference Include="Mirror" Publicize="true" Private="false" />
 		<Reference Include="UnityEngine.PhysicsModule" Private="false" />

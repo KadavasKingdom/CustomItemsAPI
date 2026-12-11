@@ -1,4 +1,5 @@
 using CustomItemsAPI.Extensions;
+using InventorySystem.Items;
 using InventorySystem.Items.Armor;
 using PlayerStatsSystem;
 using System.ComponentModel;
@@ -44,19 +45,9 @@ public abstract class CustomArmorBase : CustomItemBase
 	public virtual List<BodyArmor.ArmorCategoryLimitModifier>? CategoryLimits { get; } = null;
 
 	/// <inheritdoc/>
-	public override void Parse(Item item)
+	public override void Parse([NotNull] Item item)
 	{
 		base.Parse(item);
-		if (item is null)
-		{
-			return;
-		}
-
-		if (item.Category != ItemCategory.Armor)
-		{
-			throw new ArgumentOutOfRangeException(nameof(item), item.Type, "Invalid Armor type.");
-		}
-
 		if (item is not BodyArmorItem body)
 		{
 			throw new ArgumentException("Body must not be null!");
